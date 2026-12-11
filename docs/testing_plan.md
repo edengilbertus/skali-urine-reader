@@ -1,0 +1,55 @@
+# Skali Testing & Clinical Validation Plan
+
+> **Status:** Design stage — **no bench measurements, synthetic trials, or clinical tests have been conducted yet.** This document specifies the staged verification protocol to be executed once hardware is built.
+
+---
+
+## Clinical Safety & Scope Boundary
+
+- Skali is designed as an **open-source, point-of-care screening research tool** to help resource-constrained community clinics standardize colorimetric urine-strip interpretation and flag individuals for follow-up laboratory workup.
+- **Urine dipstick testing does NOT diagnose diabetes mellitus or chronic kidney disease** and cannot replace venous blood HbA1c, fasting plasma glucose, serum creatinine/eGFR, or quantitative urine albumin-to-creatinine ratio (uACR).
+- No device built from these design files should be used for clinical decision-making until formal analytical verification, institutional ethics review, paired hospital reference validation, and applicable Uganda National Drug Authority (NDA) regulatory clearances are completed.
+
+---
+
+## Phase 1 — Bench Verification & Synthetic Standards (Kampala Local Build)
+
+*Target Hardware: ESP32-C6-DevKitC-1 + TCS34725 (`0x29`) + 3 mm laser-cut matte-black acrylic dark box (`enclosure/laser_cut/`) + Dirui H10 strips.*
+
+### 1.1 Electrical & Mechanical Bring-Up
+- [ ] Verify 3.3 V rail voltage (`3.25–3.35 V`) and confirm TCS34725 `VIN` is wired strictly to `3V3` (never `5V`).
+- [ ] Run I²C bus scan on `GPIO6` (SDA) / `GPIO7` (SCL) and verify `0x29` (TCS34725) and `0x3C` (SSD1306 OLED) acknowledge cleanly at 100 kHz and 400 kHz.
+- [ ] Verify tactile switches `SW1`/`SW2`, status LED `D1`, piezo timer buzzer `BZ1`, and illumination LED gating (`GPIO5`).
+- [ ] Mechanical gauge check: confirm **10.0 ± 0.3 mm** working distance from TCS34725 sensor face to strip pad top surface, **3.5 × 3.5 mm** aperture centering, and smooth sliding of Dirui H10 strip inside the **5.3 mm** channel.
+
+### 1.2 Optical Dark-Box Characterization
+- [ ] **Ambient Light Rejection Test:** Compare `dark_c` readings inside the closed acrylic box under dim indoor lighting (~50 lux) vs. bright daylight near a window (~5,000+ lux) with the strip tray inserted. Target: `< 2%` dark-offset drift relative to white-reference `net_c`.
+- [ ] **White-Reference Repeatability:** Capture 50 consecutive reads of Tray Position `0` (matte white reference) across 5 re-insertions of the tray. Target: coefficient of variation (CV) `< 1.5%` across `R`, `G`, `B`, `C`.
+- [ ] **Thermal / LED Stabilization Drift:** Log white-reference readings every 10 seconds for 10 minutes to verify 80 ms LED pulse gating avoids thermal LED luminance drift.
+
+### 1.3 Synthetic Reagent Standard Bench Dataset (Non-Human)
+- [ ] Prepare calibrated aqueous glucose standards spanning the Dirui H10 dynamic range: **0, 50, 100, 250, 500, and 1,000 mg/dL** (using pharmaceutical dextrose + distilled water, prepared fresh per session).
+- [ ] Dip Dirui H10 strips using standardized immersion (2 s dip, blot edge on clean tissue to prevent pad-to-pad reagent runoff), insert into tray, and capture at exact timed windows (**30 s Glucose**, **40 s Ketones**, **45 s SG**, **60 s Protein**).
+- [ ] Collect **>= 100–150 labeled bench readings** across at least 2–3 distinct days and >= 2 strip tubes/lots (`strip_lot` recorded in CSV).
+- [ ] Repeat with synthetic pH/protein/SG buffer standards (or commercial urinalysis quality-control dipstick control solutions if available locally).
+- [ ] Train baseline `scikit-learn` -> `emlearn` model (`ml/train_emlearn.py`), verify lot-grouped CV confusion matrix, flash `skali_model.h` onto ESP32-C6, and verify real-time offline inference matches Python predictions bit-for-bit.
+
+---
+
+## Phase 2 — Spectral Upgrade & Paired Hospital Reference Validation (Mozilla Fellowship Year)
+
+*Planned execution during the proposed 12-month fellowship (June 2027 – May 2028), contingent on ethics approval and formal institutional partnership in Uganda.*
+
+### 2.1 Spectral Hardware & Pilot Fleet QA
+- [ ] Assemble 15–20 pilot units using the KiCad carrier PCB (`hardware/kicad/`), **AS7341 11-channel spectral sensor** (`J4`, I²C `0x39`), and laser-cut black acrylic enclosures.
+- [ ] Characterize inter-device optical transfer variation across >= 10 assembled units using identical reference tiles to ensure a single open calibration protocol transfers reliably across units built by different local technicians.
+
+### 2.2 Institutional Ethics & Governance
+- [ ] Partner with a Ugandan teaching hospital or public health laboratory in Kampala (partner confirmation in progress).
+- [ ] Submit study protocol, informed consent forms (English and Luganda), and biohazard disinfection SOP (70% isopropyl alcohol / 0.5% sodium hypochlorite acrylic wipe protocol) for Institutional Review Board (REC) and Uganda National Council for Science and Technology (UNCST) approval.
+- [ ] Ensure **zero personally identifiable health data** is stored on the ESP32-C6; assign anonymized study IDs only for paired laboratory comparison.
+
+### 2.3 Paired Laboratory Reference Study
+- [ ] **Direct Analytical Concordance:** Compare Skali offline optical predictions against a certified **hospital automated urinalysis analyzer** (e.g., Dirui / Siemens Clinitek / Roche Cobas u411) on paired de-identified routine clinic urine specimens (target `N >= 300–500` specimens spanning negative, trace, and positive ranges).
+- [ ] **Screening-vs-Diagnostic Reference Benchmarking:** For consented diabetes-screening cohort participants already undergoing routine blood work, evaluate how standardized urine-glucose/ketone screening performs relative to **laboratory blood HbA1c and fasting plasma glucose**, explicitly documenting false-negative rates (e.g., patients with elevated HbA1c below the renal glucose threshold of ~180 mg/dL) so clinic referral guidelines remain clinically honest.
+- [ ] **Open Publication:** Release the de-identified spectral dataset, calibration protocol, validation statistics (including negative findings and limitations), and updated open hardware files under open licenses.

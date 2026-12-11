@@ -1,0 +1,15 @@
+item_no,category,part_name,qty,unit_cost_ugx,total_ugx,source_kampala,option,notes
+1,Electronics,ESP32-C6-DevKitC-1 (USB-C),1,65000,65000,Neriko Electronics (Wandegeya),Both,USB-C powered for Phase 1 bench tests
+2,Optical Sensor,TCS34725 RGB + Clear Color Sensor Breakout,1,20000,20000,Neriko Electronics / Bbiri Centre (Mengo Hill Rd),Both,3.3V logic ONLY; I2C 0x29; local substitute for AS7341
+3,Display,0.96 inch SSD1306 I2C OLED (128x64),1,22000,22000,Neriko Electronics / Bbiri Centre,Both,I2C 0x3C shared bus
+4,Reagents,Dirui H10 Urinalysis Reagent Strips (100/tube),1,48000,48000,Local Kampala medical supply / pharmacy,Both,Target pads: Glucose Ketones Protein SG
+5,Prototyping,Breadboard Jumper Wires Pin Headers Perfboard,1,25000,25000,Neriko Electronics / Bbiri Centre,Both,Initial bench hookup before optional carrier PCB
+6,UI & Passives,Tactile Switches (2) 3.3V Buzzer 3mm LED Resistors Caps,1,15500,15500,Neriko Electronics / Bbiri Centre,Both,Matches KiCad schematic SW1 SW2 BZ1 D1 R1-R4 C1-C4
+7,Mechanical,M3 & M2.5 Brass Standoffs Screws Nuts Kit,1,18000,18000,Kampala hardware / electronics shops,Both,Locks exact 10.0 mm optical working distance
+8,Cables,Shielded USB-C Data & Power Cable (1 m),1,12000,12000,Local Kampala electronics shop,Both,Power and 115200 baud CSV logging
+9,Bench Validation,Glucose/Dextrose Standards Distilled Water Syringes Gloves Wipes White Tile,1,65000,65000,Local Kampala pharmacy / lab supply,Both,Phase 1 synthetic bench standards (0-1000 mg/dL)
+10,Logistics,Local Transport Solder Wire & Flux,1,35000,35000,Kampala local,Both,Sourcing and assembly consumables
+11A,Enclosure,3mm Matte-Black Cast Acrylic Sheet + Laser Cutting + Solvent Cement,1,45000,45000,Nasser Rd / Nkrumah Rd signage shops,Option A,Uses enclosure/laser_cut/skali_acrylic_3mm_layers.dxf
+11B,Enclosure,Standard Matte-Black ABS Project Box (100x60x40mm) + Matte Tape + PVC Rails,1,15000,15000,Local Kampala electronics shop,Option B,Fastest DIY bench enclosure
+12A,Contingency,10% Contingency (Option A Acrylic),1,37050,37050,N/A,Option A,Grand Total Option A = UGX 407550
+12B,Contingency,10% Contingency (Option B ABS Box),1,34050,34050,N/A,Option B,Grand Total Option B = UGX 374550

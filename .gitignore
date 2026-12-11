@@ -1,0 +1,30 @@
+# KiCad transient/backup files
+hardware/kicad/*-backups/
+hardware/kicad/*.kicad_prl
+hardware/kicad/*.lck
+hardware/kicad/fp-info-cache
+*.bak
+*-bak
+
+# Blender backup files
+*.blend1
+*.blend2
+
+# PlatformIO / Firmware build artifacts
+firmware/.pio/
+firmware/.vscode/
+
+# Python / ML environments & caches
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Local raw patient / sensitive data (never commit raw clinical PII)
+data/raw_clinical/
+*.local.csv
+
+# OS files
+.DS_Store
+Thumbs.db

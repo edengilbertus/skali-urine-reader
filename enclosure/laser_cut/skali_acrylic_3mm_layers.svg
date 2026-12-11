@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="297.0mm" height="210.0mm" viewBox="0 0 297.0 210.0">
+  <rect x="0" y="0" width="297.0" height="210.0" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.3"/>
+  <g id="CUT_RED" fill="none" stroke="#E00000" stroke-width="0.18">
+    <rect x="10.000" y="14.000" width="106.000" height="68.000"/>
+    <rect x="126.000" y="14.000" width="106.000" height="68.000"/>
+    <rect x="152.300" y="34.900" width="25.400" height="14.200"/>
+    <rect x="10.000" y="92.000" width="106.000" height="36.000"/>
+    <rect x="126.000" y="92.000" width="106.000" height="36.000"/>
+    <rect x="10.000" y="138.000" width="62.000" height="36.000"/>
+    <rect x="34.000" y="142.750" width="14.000" height="8.500"/>
+    <rect x="80.000" y="138.000" width="62.000" height="36.000"/>
+    <rect x="108.100" y="170.600" width="5.800" height="3.400"/>
+    <rect x="152.000" y="138.000" width="36.000" height="30.000"/>
+    <rect x="168.250" y="151.250" width="3.500" height="3.500"/>
+    <rect x="196.000" y="138.000" width="22.000" height="22.000"/>
+    <rect x="200.000" y="142.000" width="14.000" height="14.000"/>
+    <rect x="224.000" y="138.000" width="22.000" height="22.000"/>
+    <rect x="228.000" y="142.000" width="14.000" height="14.000"/>
+    <rect x="250.000" y="14.000" width="28.000" height="36.000"/>
+    <rect x="10.000" y="182.000" width="90.000" height="12.000"/>
+    <rect x="108.000" y="182.000" width="90.000" height="12.000"/>
+    <rect x="252.000" y="92.000" width="29.300" height="4.000"/>
+    <rect x="152.000" y="168.000" width="128.000" height="5.150"/>
+    <circle cx="16.000" cy="20.000" r="1.600"/>
+    <circle cx="110.000" cy="20.000" r="1.600"/>
+    <circle cx="16.000" cy="76.000" r="1.600"/>
+    <circle cx="110.000" cy="76.000" r="1.600"/>
+    <circle cx="23.000" cy="26.000" r="1.600"/>
+    <circle cx="97.000" cy="26.000" r="1.600"/>
+    <circle cx="23.000" cy="70.000" r="1.600"/>
+    <circle cx="97.000" cy="70.000" r="1.600"/>
+    <circle cx="132.000" cy="20.000" r="1.600"/>
+    <circle cx="226.000" cy="20.000" r="1.600"/>
+    <circle cx="132.000" cy="76.000" r="1.600"/>
+    <circle cx="226.000" cy="76.000" r="1.600"/>
+    <circle cx="193.000" cy="59.000" r="3.600"/>
+    <circle cx="207.000" cy="59.000" r="3.600"/>
+    <circle cx="147.000" cy="66.000" r="1.900"/>
+    <circle cx="256.000" cy="24.000" r="1.300"/>
+    <circle cx="256.000" cy="40.000" r="1.300"/>
+    <circle cx="272.000" cy="24.000" r="1.300"/>
+    <circle cx="272.000" cy="40.000" r="1.300"/>
+  </g>
+  <g id="ENGRAVE_BLUE" fill="#0055FF" stroke="#0055FF" stroke-width="0.18" font-family="Arial, Helvetica, sans-serif">
+    <line x1="23.000" y1="45.350" x2="113.000" y2="45.350"/>
+    <line x1="23.000" y1="50.650" x2="113.000" y2="50.650"/>
+    <line x1="240.000" y1="168.000" x2="240.000" y2="173.150"/>
+    <line x1="247.500" y1="168.000" x2="247.500" y2="173.150"/>
+    <line x1="255.000" y1="168.000" x2="255.000" y2="173.150"/>
+    <line x1="262.500" y1="168.000" x2="262.500" y2="173.150"/>
+    <line x1="270.000" y1="168.000" x2="270.000" y2="173.150"/>
+    <text x="63.000" y="49.000" font-size="2.40" text-anchor="middle" stroke="none">5.3 mm STRIP CHANNEL ALIGNMENT</text>
+    <text x="200.000" y="32.000" font-size="4.20" text-anchor="middle" stroke="none">SKALI v0.1</text>
+    <text x="200.000" y="37.000" font-size="2.10" text-anchor="middle" stroke="none">OPEN URINE READER</text>
+    <text x="193.000" y="67.500" font-size="2.20" text-anchor="middle" stroke="none">CAPTURE</text>
+    <text x="207.000" y="67.500" font-size="2.20" text-anchor="middle" stroke="none">CAL/REF</text>
+    <text x="147.000" y="72.000" font-size="2.00" text-anchor="middle" stroke="none">READY</text>
+    <text x="214.000" y="49.000" font-size="2.20" text-anchor="middle" stroke="none">SLOT -&gt;</text>
+    <text x="168.000" y="76.500" font-size="1.90" text-anchor="middle" stroke="none">DESIGN STAGE — RESEARCH SCREENING ONLY</text>
+    <text x="41.000" y="155.500" font-size="2.40" text-anchor="middle" stroke="none">USB-C</text>
+    <text x="111.000" y="168.000" font-size="2.10" text-anchor="middle" stroke="none">STRIP SLOT (5.8x3.4)</text>
+    <text x="170.000" y="162.500" font-size="2.00" text-anchor="middle" stroke="none">3.5x3.5 APERTURE</text>
+    <text x="264.000" y="19.000" font-size="2.00" text-anchor="middle" stroke="none">TCS34725/</text>
+    <text x="264.000" y="46.500" font-size="2.00" text-anchor="middle" stroke="none">AS7341</text>
+    <text x="241.800" y="171.800" font-size="2.20" text-anchor="middle" stroke="none">0</text>
+    <text x="249.300" y="171.800" font-size="2.20" text-anchor="middle" stroke="none">1</text>
+    <text x="256.800" y="171.800" font-size="2.20" text-anchor="middle" stroke="none">2</text>
+    <text x="264.300" y="171.800" font-size="2.20" text-anchor="middle" stroke="none">3</text>
+    <text x="271.800" y="171.800" font-size="2.20" text-anchor="middle" stroke="none">4</text>
+  </g>
+  <g id="NOTES_GREY" fill="#444444" stroke="none" font-family="Arial, Helvetica, sans-serif">
+    <text x="10.000" y="11.800" font-size="2.80" text-anchor="start">A. BOTTOM BASE (106 x 68 mm) — 3 mm Matte-Black Acrylic</text>
+    <text x="126.000" y="11.800" font-size="2.80" text-anchor="start">B. TOP LID (106 x 68 mm) — OLED + SW1/SW2 + LED</text>
+    <text x="10.000" y="89.800" font-size="2.80" text-anchor="start">C. BACK WALL (106 x 36 mm)</text>
+    <text x="126.000" y="89.800" font-size="2.80" text-anchor="start">D. FRONT WALL (106 x 36 mm)</text>
+    <text x="10.000" y="135.800" font-size="2.70" text-anchor="start">E. LEFT WALL (62 x 36 mm, USB-C)</text>
+    <text x="80.000" y="135.800" font-size="2.70" text-anchor="start">F. RIGHT WALL (62 x 36 mm, Strip Slot)</text>
+    <text x="152.000" y="135.800" font-size="2.60" text-anchor="start">H. APERTURE PLATE (36x30)</text>
+    <text x="196.000" y="135.800" font-size="2.50" text-anchor="start">I1. BAFFLE</text>
+    <text x="224.000" y="135.800" font-size="2.50" text-anchor="start">I2. BAFFLE</text>
+    <text x="248.000" y="11.800" font-size="2.50" text-anchor="start">J. SENSOR BRIDGE (28x36)</text>
+    <text x="10.000" y="179.800" font-size="2.60" text-anchor="start">G1. GUIDE RAIL NORTH (90 x 12 mm)</text>
+    <text x="108.000" y="179.800" font-size="2.60" text-anchor="start">G2. GUIDE RAIL SOUTH (90 x 12 mm) — Bond 5.3 mm apart on Base A</text>
+    <text x="248.000" y="89.800" font-size="2.50" text-anchor="start">G3. END STOP</text>
+    <text x="152.000" y="166.500" font-size="2.20" text-anchor="start">K. STRIP CARRIER SLED (128 x 5.15 mm, cut from 1.5-2 mm PVC/Acrylic; 0=Ref, 1=Glu, 2=Ket, 3=Pro, 4=SG)</text>
+    <text x="10.000" y="6.500" font-size="3.50" text-anchor="start">SKALI v0.1 — LASER-CUT 3.0 mm MATTE-BLACK CAST ACRYLIC SHEET (297 x 210 mm, 1:1 SCALE)</text>
+    <text x="10.000" y="203.000" font-size="2.60" text-anchor="start">LEGEND: RED (#E00000, 0.1 mm) = LASER CUT THROUGH   |   BLUE (#0055FF) = LASER ENGRAVE   |   GREY = SHOP NOTES (DO NOT CUT)</text>
+    <text x="10.000" y="207.200" font-size="2.40" text-anchor="start">Optical Spec: 10.0 mm working distance (sensor face to strip pad), 3.5x3.5 mm aperture, 5.3 mm Dirui H10 channel. DESIGN STAGE — NOT YET TESTED.</text>
+  </g>
+</svg>
