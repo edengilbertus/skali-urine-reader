@@ -274,9 +274,15 @@ static void runPadCapture() {
             return;
         }
         if (elapsed_s > pad.max_valid_sec) {
-            timing_ok = false;
-            Serial.printf("# WARNING_TIMING_EXPIRED,pad=%s,elapsed_s=%u,max_s=%u\n",
+            Serial.printf("# REJECTED_TIMING_EXPIRED,pad=%s,elapsed_s=%u,max_s=%u\n",
                           pad.name, elapsed_s, pad.max_valid_sec);
+            char l2[32];
+            snprintf(l2, sizeof(l2), "Now %us > Max %us", elapsed_s, pad.max_valid_sec);
+            showOled("WINDOW EXPIRED!", l2, "Read rejected (late)", "Discard & re-dip");
+            errorTripleBeep();
+            g_timer_active = false;
+            g_seq_step = 0;
+            return;
         }
     }
 

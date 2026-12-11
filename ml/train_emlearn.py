@@ -64,6 +64,13 @@ def main() -> int:
         return 1
 
     df = pd.read_csv(args.csv)
+    if "timing_ok" in df.columns:
+        before_n = len(df)
+        df = df[df["timing_ok"].astype(int) == 1].copy()
+        dropped_n = before_n - len(df)
+        if dropped_n > 0:
+            print(f"Excluded {dropped_n} expired/out-of-window rows (timing_ok == 0).")
+
     df = df[df["pad_name"].str.upper() == args.pad.upper()].copy()
     if len(df) < 20:
         print(f"ERROR: Found only {len(df)} rows for pad '{args.pad}'. Capture >= 100 labeled readings before training.", file=sys.stderr)
