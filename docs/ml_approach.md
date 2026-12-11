@@ -17,7 +17,7 @@
 Colorimetric urine strips fail in open ambient light due to room lighting variation, LED aging, stray reflections, and inconsistent reaction timing. Skali addresses each source physically and algorithmically:
 
 ### Step A — Dark-Current & Stray-Light Subtraction
-For every measurement, the ESP32-C6 gates the sensor illumination LED (`GPIO5`) **OFF** to record a dark baseline `(R_dark, G_dark, B_dark, C_dark)`, then **ON** (80 ms stabilization, 8 averaged frames) to record `(R_lit, G_lit, B_lit, C_lit)`:
+For every measurement, the ESP32-C6 gates the sensor illumination LED (`GPIO18`, non-strapping) **OFF** to record a dark baseline `(R_dark, G_dark, B_dark, C_dark)`, then **ON** (80 ms stabilization, 8 averaged frames) to record `(R_lit, G_lit, B_lit, C_lit)`:
 
 $$X_{\text{net}} = \max(1.0,\; X_{\text{lit}} - X_{\text{dark}}) \quad \text{for } X \in \{R, G, B, C\}$$
 
@@ -67,9 +67,8 @@ Urine dipstick chemistry faces three well-known physiological confounders. Skali
   - **Protein (Pad 3):** Antenatal pre-eclampsia & kidney-risk screening bins
   - **Specific Gravity (Pad 4):** Concentration reference + hydration covariate
   - *(Extended Dirui H10 pads — Leukocytes & Nitrites — planned for UTI triage on the same sliding tray)*
-- **Phase 2 Hybrid Electrochemical Blood-Glucose Channel (`hardware/phase2_potentiostat.md`):**
-  - Directly overcomes the ~180 mg/dL renal threshold via a 5-second Cottrell chronoamperometric current decay curve (`GPIO0 / ADC1_CH0`) + ambient temperature compensation (`SHT40`/`TMP102`).
-  - Uses transparent piecewise-linear / regularized regression calibrated per locally stocked strip brand against venous plasma glucose, targeting WHO fasting (`≥ 126 mg/dL`) and 2-hour (`≥ 200 mg/dL`) confirmation workflows.
+- **Post-Fellowship R&D Note (Out of Current Fellowship Scope — [`hardware/phase2_potentiostat.md`](../hardware/phase2_potentiostat.md)):**
+  - Conceptual note describing how a separate future project could add a 2-op-amp capillary blood-glucose potentiostat on unused `ADC1` pins (`GPIO0`/`GPIO1`) to overcome the ~180 mg/dL renal threshold (no circuit or firmware implemented yet).
 - **Model Family (Optical Channel):** Compact `scikit-learn` `RandomForestClassifier` (`n_estimators=15`, `max_depth=6`, `min_samples_leaf=3`) exported as standalone C99 headers via `emlearn`.
 - **Expected MCU Footprint:** ~5–15 KB Flash per model, <1 KB SRAM, <1 ms inference latency on ESP32-C6 (160 MHz RISC-V).
 

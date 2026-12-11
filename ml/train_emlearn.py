@@ -8,11 +8,12 @@ Supply real bench CSV logs captured by firmware/src/main.cpp (with ground-truth
 reference labels added for each prepared standard concentration or lab reference).
 
 Expected input CSV columns (firmware serial output + ground-truth columns):
-  seq, ms, pad_idx, pad_name,
+  seq, ms, tray_pos, pad_name, elapsed_s, timing_ok,
+  post_prandial, pregnant, on_meds,
   dark_r, dark_g, dark_b, dark_c,
   net_r, net_g, net_b, net_c,
   r_norm, g_norm, b_norm, c_norm,
-  r_chr, g_chr, b_chr,
+  r_chr, g_chr, b_chr, pred_class, pred_label,
   strip_lot, target_class
 """
 

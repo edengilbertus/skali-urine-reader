@@ -1,6 +1,6 @@
-# Phase 2 Add-On: Open-Source Electrochemical Blood-Glucose Potentiostat
+# Future / Post-Fellowship R&D Note: Electrochemical Blood-Glucose Potentiostat
 
-> **Status:** Design stage — conceptual analog front-end architecture for the Phase 2 Mozilla Fellowship hardware iteration. Not yet fabricated, calibrated, or clinically tested.
+> **Scope & Status Notice:** **Conceptual architecture note ONLY — outside the current Mozilla Fellowship optical urine-strip reader scope.** No KiCad circuit schematic, PCB layout, or firmware has been implemented for this add-on. It is documented solely to explain how the same ESP32-C6 hardware platform could be extended in a separate post-fellowship R&D phase to overcome the physiological ~180 mg/dL urine renal threshold.
 
 ---
 

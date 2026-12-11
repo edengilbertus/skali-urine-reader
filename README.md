@@ -6,13 +6,14 @@
 
 ---
 
-## Clinical Scope & Two-Step Architecture
+## Clinical Scope & Safety Guardrails
 
-Skali is an **open-source, public-interest primary-care screening & triage research project** built to run **100% offline on an ESP32-C6 microcontroller** (`emlearn` C99 models — zero patient data leaves the device, no cloud or smartphone dependency).
+Skali is an **open-source, public-interest offline optical urine-strip screening research project** designed to run **100% offline on an ESP32-C6 microcontroller** (`emlearn` C99 models — zero patient data leaves the device, no cloud or smartphone dependency).
 
-- **Why Urine Alone Cannot Diagnose Diabetes (The ~180 mg/dL Renal Threshold):** Healthy kidneys reabsorb blood glucose up to ~180 mg/dL (10.0 mmol/L), while WHO diabetes diagnosis begins at fasting plasma glucose ≥ 126 mg/dL (7.0 mmol/L) or HbA1c ≥ 6.5%. Because a negative urine strip cannot rule out diabetes, **Phase 1 optical urinalysis is strictly a multi-condition screening & triage tool** — covering **antenatal pre-eclampsia (proteinuria)**, **UTI triage (leukocytes/nitrites)**, **diabetic ketoacidosis warning (ketones)**, and **SG-normalized post-prandial diabetes/kidney triage** with 3-second OLED clinical context prompts (`Post-meal?`, `Pregnant?`, `On diabetes meds?`).
-- **Phase 2 Hybrid Solution — Adding a ~$4–5 Capillary Blood-Glucose Port:** To directly overcome the renal threshold on the exact same ESP32-C6 platform, Phase 2 adds a 2-op-amp electrochemical potentiostat (transimpedance amplifier on reserved pins `GPIO0 / ADC1_CH0` and `GPIO1 / ADC1_CH1`) reading standard locally available capillary blood-glucose strips alongside the upgraded **AS7341 11-channel spectral urine channel** — turning Skali into a unified **optical urine screening + capillary blood-glucose confirmation** research platform (validated against hospital venous plasma glucose and blood HbA1c under IRB/ethics review). See [`hardware/phase2_potentiostat.md`](hardware/phase2_potentiostat.md).
-- **Regulatory & Safety Guardrail:** Design stage only — **not a certified medical device**. Neither channel may be used for clinical diagnosis prior to analytical verification (including ISO 15197:2013 benchmarking for the Phase 2 blood channel), institutional ethics review, paired hospital lab validation, and Uganda NDA regulatory clearance.
+- **Screening & triage aid ONLY — cannot diagnose diabetes mellitus:** Healthy kidneys reabsorb blood glucose up to a physiological renal threshold of ~180 mg/dL (10.0 mmol/L), whereas WHO diabetes diagnosis begins at fasting plasma glucose ≥ 126 mg/dL (7.0 mmol/L) or HbA1c ≥ 6.5%. Urine dipstick testing therefore cannot rule out diabetes or replace laboratory blood HbA1c / fasting plasma glucose.
+- **High-impact primary-care urine screening scope (Fellowship Core):** Skali focuses on objective, standardized dipstick colorimetry where urine strips already serve primary care — **antenatal pre-eclampsia (proteinuria)**, **UTI triage (leukocytes/nitrites)**, **diabetic ketoacidosis warning (ketones)**, and **Specific Gravity (SG)-normalized post-prandial glycosuria/kidney triage** with 3-second zero-PII clinical context prompts (`Post-meal?`, `Pregnant?`, `On diabetes meds?`).
+- **Conceptual Post-Fellowship Expansion Note:** A separate, unimplemented R&D concept note ([`hardware/phase2_potentiostat.md`](hardware/phase2_potentiostat.md)) explores how an optional ~$4–5 2-op-amp capillary blood-glucose potentiostat could later attach to unused `ADC1` pins (`GPIO0`/`GPIO1`) beyond the current fellowship scope.
+- **Regulatory disclaimer:** Design stage only — **not a certified medical device** and not yet validated on hardware or human samples.
 
 ---
 
@@ -54,7 +55,7 @@ Visual interpretation of multi-pad urine test strips (such as **Dirui H10**) in 
 | [`hardware/kicad/`](hardware/kicad/) | Complete **KiCad 10** project (`skali_reader.kicad_pro`, `.kicad_sch`, `.kicad_pcb`) — verified **0 ERC** & **0 DRC** violations | Design stage (not fabbed) |
 | [`hardware/exports/`](hardware/exports/) | Schematic PDF/SVG, PCB layout SVG, BOM CSV, production **Gerbers + Excellon drill**, 3D **STEP**, and 3D board renders | Exported from KiCad 10 |
 | [`hardware/wiring.md`](hardware/wiring.md) | Block diagram, master ESP32-C6 GPIO table, 3.3 V safety rule, and module-based bench hookup guide | Design stage |
-| [`hardware/phase2_potentiostat.md`](hardware/phase2_potentiostat.md) | Phase 2 ~$4–5 2-op-amp electrochemical blood-glucose potentiostat (ESP32-C6 `ADC1_CH0/1`) to overcome the 180 mg/dL renal threshold | Design stage (Phase 2) |
+| [`hardware/phase2_potentiostat.md`](hardware/phase2_potentiostat.md) | Conceptual post-fellowship R&D note (unimplemented, outside current fellowship urine-reader scope) on a ~$4–5 blood-glucose potentiostat | Concept note only |
 | [`enclosure/blender/`](enclosure/blender/) | Parametric **Blender 5.3** 3D CAD assembly (`skali_enclosure.blend`) | Design stage |
 | [`enclosure/laser_cut/`](enclosure/laser_cut/) | 1:1 mm **DXF & SVG** laser-cutting sheets for 3 mm matte-black acrylic (single A4 `297 × 210 mm` sheet for Nasser/Nkrumah Rd shops) | Ready for test cut |
 | [`enclosure/exports/`](enclosure/exports/) | Assembled 3D meshes (`skali_enclosure_assembled.stl`, `.glb`) | Design stage |
@@ -68,7 +69,7 @@ Visual interpretation of multi-pad urine test strips (such as **Dirui H10**) in 
 
 ## Hardware Architecture Highlights
 
-- **MCU:** ESP32-C6-DevKitC-1 (`GPIO6` SDA, `GPIO7` SCL — shared 3.3 V I²C bus; `GPIO4` INT, `GPIO5` LED illumination gate; `GPIO10`/`GPIO11` Capture & Calibrate buttons; `GPIO2` Status LED; `GPIO3` Piezo timer buzzer).
+- **MCU:** ESP32-C6-DevKitC-1 (`GPIO6` SDA, `GPIO7` SCL — shared 3.3 V I²C bus; `GPIO19` INT, `GPIO18` LED illumination gate; `GPIO10`/`GPIO11` Capture & Calibrate buttons; `GPIO2` Status LED; `GPIO3` Piezo timer buzzer — avoiding all five ESP32-C6 strapping pins `GPIO4, 5, 8, 9, 15`).
 - **Optical Chamber Geometry:**
   - **10.0 mm** fixed working distance between upside-down optical sensor face and Dirui H10 reagent pad
   - **3.5 × 3.5 mm** matte-black optical aperture mask to prevent neighbor-pad bleed and stray light
@@ -79,8 +80,9 @@ Visual interpretation of multi-pad urine test strips (such as **Dirui H10**) in 
 
 ## Roadmap
 
-1. **Phase 1 — Local Kampala Optical Urine Bench Prototype (Near-Term):** Source parts locally (Neriko Electronics / Bbiri Centre / Nasser Rd laser cut, ~UGX 374,550–407,550), flash `firmware/src/main.cpp`, verify dark-box noise & white-ref repeatability, capture 100+ synthetic standard readings (`0–1,000 mg/dL` glucose + SG/protein/ketone controls), and publish the first real bench dataset & SG-normalized `emlearn` header.
-2. **Phase 2 — Hybrid Spectral + Electrochemical Blood-Glucose Upgrade & Hospital Validation (Proposed 12-Month Mozilla Fellowship, June 2027 – May 2028):** Upgrade optics to **AS7341** 11-channel spectral sensing (`0x39`), add the ~$4–5 **2-op-amp capillary blood-glucose potentiostat** (`GPIO0`/`GPIO1`) to enable two-step urine screening + capillary fasting/2-hr blood glucose confirmation, manufacture 15–20 open-source pilot units, complete Ugandan ethics (REC/UNCST) & NDA scoping, run paired hospital validation against automated urinalysis analyzers, venous plasma glucose, and blood **HbA1c**, and release open calibration datasets and repair manuals.
+1. **Phase 1 — Local Kampala Optical Urine Bench Prototype (Near-Term):** Source parts locally (Neriko Electronics / Bbiri Centre / Nasser Rd laser cut, ~UGX 374,550–407,550), flash `firmware/src/main.cpp`, verify dark-box light-leak rejection & white-ref repeatability, capture 100+ synthetic standard readings (`0–1,000 mg/dL` glucose + SG/protein/ketone controls), and publish the first real bench dataset & SG-normalized `emlearn` header.
+2. **Phase 2 — Spectral Hardware Upgrade & Paired Hospital Reference Validation (Proposed 12-Month Mozilla Fellowship, June 2027 – May 2028):** Upgrade optics to **AS7341** 11-channel spectral sensing (`0x39`), manufacture 15–20 open-source optical urine-reader pilot units, complete Ugandan ethics (REC/UNCST) & NDA scoping, run paired hospital validation against automated urinalysis analyzers and laboratory blood **HbA1c / fasting plasma glucose**, and release open calibration datasets and repair manuals.
+3. **Post-Fellowship R&D (Out of Current Fellowship Scope):** Explore adding the conceptual capillary blood-glucose potentiostat (`hardware/phase2_potentiostat.md`) under a separate IVD-scoped project.
 
 ---
 
