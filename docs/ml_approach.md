@@ -49,17 +49,33 @@ Dirui H10 enzymatic reagent pads drift continuously after wetting. The firmware 
 
 ---
 
-## 3. Target Outputs & Model Architecture
+## 3. Mitigating Urine-Strip Confounders & Multi-Modal Feature Strategy
 
-- **Initial Targets (Dirui H10 Pads 1–4):**
-  - **Glucose:** Semi-quantitative ordinal bins (`Negative / 0`, `Trace / 100`, `1+ / 250`, `2+ / 500`, `3+ / >=1000 mg/dL`)
-  - **Ketones, Protein, Specific Gravity:** Corresponding manufacturer ordinal bins
-- **Model Family:** Compact `scikit-learn` `RandomForestClassifier` (per analyte pad, e.g., `n_estimators=15`, `max_depth=6`, `min_samples_leaf=3`) exported as standalone C99 headers via `emlearn`.
+Urine dipstick chemistry faces three well-known physiological confounders. Skali mitigates them directly in the acquisition protocol and offline `emlearn` pipeline:
+
+1. **Hydration / Dilution Compensation (Specific Gravity Joint Modeling):** Rather than classifying Glucose or Protein in isolation, the multi-pad model ingests the **Specific Gravity (SG) pad** reflectance features alongside each analyte pad so overly dilute or overly concentrated urine does not distort threshold calls. *(Phase 2 also explores **uACR microalbumin/creatinine strips** for quantitative creatinine normalization.)*
+2. **Post-Prandial Screening Protocol (1–2 hr Post-Meal):** Because fasting urine misses early diabetes below the ~180 mg/dL renal threshold, the screening SOP recommends collecting urine **1–2 hours after a carbohydrate meal** when screening for hyperglycemia, significantly increasing sensitivity compared to random or fasting specimens.
+3. **3-Second Non-Identifying OLED Clinical Context Prompts:** Three zero-PII boolean toggles (`Post-meal?`, `Pregnant?`, `On diabetes meds?`) pass directly into the offline triage rules so false positives from pregnancy (lowered renal threshold) or SGLT2 inhibitors trigger clear confirmatory blood-testing notices instead of naive alerts.
+
+---
+
+## 4. Target Outputs & Model Architecture
+
+- **Phase 1 Optical Urine Targets (Dirui H10 Multi-Condition Primary Care):**
+  - **Glucose (Pad 1):** Semi-quantitative ordinal bins (`Negative / 0`, `Trace / 100`, `1+ / 250`, `2+ / 500`, `3+ / >=1000 mg/dL`) — SG-normalized post-prandial hyperglycemia triage
+  - **Ketones (Pad 2):** DKA / sick-day warning bins
+  - **Protein (Pad 3):** Antenatal pre-eclampsia & kidney-risk screening bins
+  - **Specific Gravity (Pad 4):** Concentration reference + hydration covariate
+  - *(Extended Dirui H10 pads — Leukocytes & Nitrites — planned for UTI triage on the same sliding tray)*
+- **Phase 2 Hybrid Electrochemical Blood-Glucose Channel (`hardware/phase2_potentiostat.md`):**
+  - Directly overcomes the ~180 mg/dL renal threshold via a 5-second Cottrell chronoamperometric current decay curve (`GPIO0 / ADC1_CH0`) + ambient temperature compensation (`SHT40`/`TMP102`).
+  - Uses transparent piecewise-linear / regularized regression calibrated per locally stocked strip brand against venous plasma glucose, targeting WHO fasting (`≥ 126 mg/dL`) and 2-hour (`≥ 200 mg/dL`) confirmation workflows.
+- **Model Family (Optical Channel):** Compact `scikit-learn` `RandomForestClassifier` (`n_estimators=15`, `max_depth=6`, `min_samples_leaf=3`) exported as standalone C99 headers via `emlearn`.
 - **Expected MCU Footprint:** ~5–15 KB Flash per model, <1 KB SRAM, <1 ms inference latency on ESP32-C6 (160 MHz RISC-V).
 
 ---
 
-## 4. Planned Evaluation & Drift Safeguards
+## 5. Planned Evaluation & Drift Safeguards
 
 To avoid optimistic overfitting common in bench colorimetry prototypes, evaluation will strictly follow:
 

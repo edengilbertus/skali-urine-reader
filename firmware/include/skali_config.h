@@ -24,6 +24,18 @@ constexpr int PIN_BTN_CAL       = 11;  // J1 Pin 11 -> SW2 (White-Ref Calibrate,
 constexpr int PIN_STATUS_LED    = 2;   // J1 Pin 12 -> R3 (330R) -> D1 Green LED
 constexpr int PIN_BUZZER_OUT    = 3;   // J1 Pin 13 -> R4 (100R) -> BZ1 3.3V Piezo
 
+// --- Reserved Phase 2 Electrochemical Blood-Glucose Potentiostat (ADC1) ---
+// See hardware/phase2_potentiostat.md (unconnected on Phase 1 carrier PCB)
+constexpr int PIN_BG_TIA_OUT    = 0;   // J1 Pin 7  -> ADC1_CH0 (TIA output V_OUT)
+constexpr int PIN_BG_VREF_MON   = 1;   // J1 Pin 8  -> ADC1_CH1 (Bias reference V_WE)
+
+// --- Non-Identifying Pre-Scan Clinical Context Flags (Reduces Urine False Positives) ---
+struct ClinicalContext {
+    bool post_prandial_2h = false;  // 1-2 hr post-meal increases urine glucose screening sensitivity
+    bool pregnant         = false;  // Lowered renal threshold -> flag glycosuria for blood confirmation
+    bool on_diabetes_meds = false;  // e.g. SGLT2 inhibitors cause therapeutic glycosuria
+};
+
 // --- I2C Addresses ---
 constexpr uint8_t I2C_ADDR_TCS34725 = 0x29;
 constexpr uint8_t I2C_ADDR_AS7341   = 0x39;  // Phase 2 drop-in spectral upgrade

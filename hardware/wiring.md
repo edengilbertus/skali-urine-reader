@@ -67,6 +67,8 @@ All GPIO selections avoid ESP32-C6 boot-strapping pins (`GPIO8`, `GPIO9`, `GPIO1
 | **GPIO11** | J1 Pin 11 | `BTN_CAL` | `SW2` (+ 100 nF `C4` to GND) | Capture white-reference calibration (`INPUT_PULLUP`) |
 | **GPIO2** | J1 Pin 12 | `STATUS_LED` | `R3` (330 Ω) → `D1` (3 mm LED) → GND | Visual ready / busy indicator |
 | **GPIO3** | J1 Pin 13 | `BUZZER_OUT` | `R4` (100 Ω) → `BZ1` (3.3 V piezo) → GND | Audible 30 s / 45 s / 60 s pad-timing alerts |
+| **GPIO0** | J1 Pin 7 | `BG_TIA_OUT` *(Reserved Phase 2)* | Phase 2 blood-glucose potentiostat TIA output | `ADC1_CH0` — capillary glucose strip current (see [`phase2_potentiostat.md`](phase2_potentiostat.md)) |
+| **GPIO1** | J1 Pin 8 | `BG_VREF_MON` *(Reserved Phase 2)* | Phase 2 potentiostat reference bias monitor | `ADC1_CH1` — working-electrode bias reference |
 
 ---
 
